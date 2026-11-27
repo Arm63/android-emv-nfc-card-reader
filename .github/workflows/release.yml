@@ -1,0 +1,53 @@
+name: Release
+
+# Publishes the library to Maven Central when a version tag (e.g. 1.2.2) is pushed.
+# The upload lands in the Central Portal as a deployment; release it with "Publish" at
+# https://central.sonatype.com/publishing/deployments — Central releases are permanent.
+#
+# Required repository secrets:
+#   MAVEN_CENTRAL_USERNAME / MAVEN_CENTRAL_PASSWORD  - Central Portal user token
+#   SIGNING_KEY                                      - ASCII-armored GPG secret key
+#   SIGNING_KEY_PASSWORD                             - passphrase of that key
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to Maven Central
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Check tag matches library version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(sed -n 's/^ *version = "\(.*\)"$/\1/p' android-bank-card-reader/build.gradle.kts)
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match library version $version in android-bank-card-reader/build.gradle.kts"
+            exit 1
+          fi
+
+      - name: Run library tests
+        run: ./gradlew :android-bank-card-reader:test --stacktrace
+
+      - name: Upload to Maven Central
+        run: ./gradlew :android-bank-card-reader:publishToMavenCentral --no-configuration-cache --stacktrace
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}

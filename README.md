@@ -1,5 +1,6 @@
 # Android EMV NFC Card Reader — Kotlin NFC Credit Card Reader Library (EMV, Google Wallet / Apple Pay detection)
 
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.arm63/android-emv-nfc-card-reader)](https://central.sonatype.com/artifact/io.github.arm63/android-emv-nfc-card-reader)
 [![JitPack](https://jitpack.io/v/Arm63/android-emv-nfc-card-reader.svg)](https://jitpack.io/#Arm63/android-emv-nfc-card-reader)
 [![GitHub stars](https://img.shields.io/github/stars/Arm63/android-emv-nfc-card-reader?style=social)](https://github.com/Arm63/android-emv-nfc-card-reader/stargazers)
 [![GitHub last commit](https://img.shields.io/github/last-commit/Arm63/android-emv-nfc-card-reader)](https://github.com/Arm63/android-emv-nfc-card-reader/commits/main)
@@ -83,6 +84,18 @@ Differentiators:
 
 ## Installation
 
+### Maven Central (recommended)
+
+`mavenCentral()` is in every Android project by default — just add the dependency to your app's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation("io.github.arm63:android-emv-nfc-card-reader:1.2.2")
+}
+```
+
+### JitPack
+
 Add JitPack to your root `settings.gradle.kts`:
 
 ```kotlin
@@ -95,17 +108,17 @@ dependencyResolutionManagement {
 }
 ```
 
-Add the dependency to your app's `build.gradle.kts`:
+Then add the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.Arm63:android-emv-nfc-card-reader:1.2.1")
+    implementation("com.github.Arm63:android-emv-nfc-card-reader:1.2.2")
 }
 ```
 
-> Latest version is shown on the JitPack badge above. Replace `1.2.1` if a newer release is published.
+> Latest version is shown on the Maven Central badge above. Both coordinates ship the same artifact; Maven Central releases start at 1.2.2.
 >
-> **Renamed from BankCardNFCReader.** Versions up to 1.2.0 stay available as `com.github.Arm63:BankCardNFCReader:<version>`; from 1.2.1 use `com.github.Arm63:android-emv-nfc-card-reader:<version>`. The API is unchanged.
+> **Renamed from BankCardNFCReader.** Versions up to 1.2.0 stay available as `com.github.Arm63:BankCardNFCReader:<version>` on JitPack. The API is unchanged.
 
 ## Quick Start (View)
 
@@ -490,12 +503,17 @@ No. NFC card emulation between two real devices is required for wallet testing. 
 
 - [ ] Track 2 equivalent data parsing (`57`)
 - [ ] Application Currency Code (`9F42`)
-- [ ] Maven Central publishing in addition to JitPack
-- [ ] CI release workflow with GitHub Actions
+- [x] Maven Central publishing in addition to JitPack
+- [x] CI release workflow with GitHub Actions
 
 ## Changelog
 
-### v1.2.1 (Current)
+### v1.2.2 (Current)
+- Published to **Maven Central** as `io.github.arm63:android-emv-nfc-card-reader` (signed, with sources and javadoc jars); JitPack keeps working as `com.github.Arm63:android-emv-nfc-card-reader`
+- Tag-triggered release workflow (`.github/workflows/release.yml`)
+- No code changes since 1.2.0
+
+### v1.2.1
 - Repository renamed to `android-emv-nfc-card-reader`; new JitPack coordinate `com.github.Arm63:android-emv-nfc-card-reader`
 - No code changes since 1.2.0; versions up to 1.2.0 remain available under `com.github.Arm63:BankCardNFCReader`
 
@@ -586,6 +604,7 @@ MIT License - Copyright (c) 2025 Armen Asatryan
 
 ## Links
 
+- [Maven Central](https://central.sonatype.com/artifact/io.github.arm63/android-emv-nfc-card-reader)
 - [JitPack](https://jitpack.io/#Arm63/android-emv-nfc-card-reader)
 - [Report Issue](https://github.com/Arm63/android-emv-nfc-card-reader/issues)
 
