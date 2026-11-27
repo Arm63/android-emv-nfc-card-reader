@@ -51,13 +51,13 @@ afterEvaluate {
                 from(components["release"])
                 
                 groupId = "com.github.Arm63"
-                artifactId = "BankCardNFCReader"
-                version = "1.2.0"
+                artifactId = "android-emv-nfc-card-reader"
+                version = "1.2.1"
                 
                 pom {
-                    name.set("Bank Card NFC Reader")
+                    name.set("Android EMV NFC Card Reader")
                     description.set("Android library to read credit/debit card numbers via NFC - Visa, Mastercard, Amex supported")
-                    url.set("https://github.com/Arm63/BankCardNFCReader")
+                    url.set("https://github.com/Arm63/android-emv-nfc-card-reader")
                     
                     licenses {
                         license {

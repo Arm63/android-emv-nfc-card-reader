@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a defect in BankCardNFCReader
+description: Report a defect in android-emv-nfc-card-reader
 title: "[bug]: "
 labels: ["bug", "triage"]
 body:

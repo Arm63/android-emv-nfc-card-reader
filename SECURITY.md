@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email **Armenasatryan1996@gmail.com** with subject line `SECURITY: BankCardNFCReader`.
+Email **Armenasatryan1996@gmail.com** with subject line `SECURITY: android-emv-nfc-card-reader`.
 
 Do **not** open public GitHub issues for security reports.
 
@@ -37,7 +37,7 @@ Coordinated disclosure preferred. Please give the maintainer reasonable time to 
 In scope:
 
 - The `android-bank-card-reader` Gradle module
-- Published artifact `com.github.Arm63:BankCardNFCReader`
+- Published artifact `com.github.Arm63:android-emv-nfc-card-reader` (versions up to 1.2.0: `com.github.Arm63:BankCardNFCReader`)
 
 Out of scope:
 

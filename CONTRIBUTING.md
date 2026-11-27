@@ -1,12 +1,12 @@
-# Contributing to BankCardNFCReader
+# Contributing to android-emv-nfc-card-reader
 
 Thanks for considering a contribution. Please open an issue first for non-trivial work so we can align on scope before you spend time.
 
 ## Development setup
 
 ```bash
-git clone https://github.com/Arm63/BankCardNFCReader.git
-cd BankCardNFCReader
+git clone https://github.com/Arm63/android-emv-nfc-card-reader.git
+cd android-emv-nfc-card-reader
 ./gradlew :android-bank-card-reader:assemble :android-bank-card-reader:test
 ```
 

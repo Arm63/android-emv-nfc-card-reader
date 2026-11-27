@@ -1,15 +1,15 @@
-# BankCardNFCReader — Android NFC Credit Card Reader Library (Kotlin, EMV, Google Wallet detection)
+# Android EMV NFC Card Reader — Kotlin NFC Credit Card Reader Library (EMV, Google Wallet / Apple Pay detection)
 
-[![JitPack](https://jitpack.io/v/Arm63/BankCardNFCReader.svg)](https://jitpack.io/#Arm63/BankCardNFCReader)
-[![GitHub stars](https://img.shields.io/github/stars/Arm63/BankCardNFCReader?style=social)](https://github.com/Arm63/BankCardNFCReader/stargazers)
-[![GitHub last commit](https://img.shields.io/github/last-commit/Arm63/BankCardNFCReader)](https://github.com/Arm63/BankCardNFCReader/commits/main)
+[![JitPack](https://jitpack.io/v/Arm63/android-emv-nfc-card-reader.svg)](https://jitpack.io/#Arm63/android-emv-nfc-card-reader)
+[![GitHub stars](https://img.shields.io/github/stars/Arm63/android-emv-nfc-card-reader?style=social)](https://github.com/Arm63/android-emv-nfc-card-reader/stargazers)
+[![GitHub last commit](https://img.shields.io/github/last-commit/Arm63/android-emv-nfc-card-reader)](https://github.com/Arm63/android-emv-nfc-card-reader/commits/main)
 [![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg)](https://android-arsenal.com/api?level=21)
 [![Kotlin](https://img.shields.io/badge/kotlin-1.9%2B-blue.svg?logo=kotlin)](https://kotlinlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Code size](https://img.shields.io/github/languages/code-size/Arm63/BankCardNFCReader)](https://github.com/Arm63/BankCardNFCReader)
-[![Issues](https://img.shields.io/github/issues/Arm63/BankCardNFCReader)](https://github.com/Arm63/BankCardNFCReader/issues)
+[![Code size](https://img.shields.io/github/languages/code-size/Arm63/android-emv-nfc-card-reader)](https://github.com/Arm63/android-emv-nfc-card-reader)
+[![Issues](https://img.shields.io/github/issues/Arm63/android-emv-nfc-card-reader)](https://github.com/Arm63/android-emv-nfc-card-reader/issues)
 
-**Read PAN from contactless EMV cards on Android in Kotlin.** BankCardNFCReader is a lightweight Android NFC credit card reader library that extracts the card number (PAN/DPAN), card type (Visa, Mastercard, Amex, Discover, UnionPay, JCB, Mir), cardholder name, AID, and detects Google Wallet, Apple Pay, Samsung Pay, Garmin Pay and Fitbit Pay vs a physical card — all via standard EMV tags over NFC.
+**Read PAN from contactless EMV cards on Android in Kotlin.** android-emv-nfc-card-reader (formerly BankCardNFCReader) is a lightweight Android NFC credit card reader library that extracts the card number (PAN/DPAN), card type (Visa, Mastercard, Amex, Discover, UnionPay, JCB, Mir), cardholder name, AID, and detects Google Wallet, Apple Pay, Samsung Pay, Garmin Pay and Fitbit Pay vs a physical card — all via standard EMV tags over NFC.
 
 <p align="center">
   <img src="docs/media/physical-card-example.png" alt="Physical Visa card scanned via NFC on Android, showing masked PAN and AID Visa Credit/Debit" width="280" />
@@ -57,7 +57,7 @@
 
 | Library | Lang | Min SDK | EMV PAN | Cardholder name (5F20) | Wallet vs physical (9F6E/9F19) | Coroutines | Last update | License |
 |---|---|---|---|---|---|---|---|---|
-| **Arm63/BankCardNFCReader** (this) | Kotlin | 21 | yes | yes | **yes** | yes | active | MIT |
+| **Arm63/android-emv-nfc-card-reader** (this) | Kotlin | 21 | yes | yes | **yes** | yes | active | MIT |
 | [devnied/EMV-NFC-Paycard-Enrollment](https://github.com/devnied/EMV-NFC-Paycard-Enrollment) | Java | 14 | yes | yes | no | no | low | Apache-2.0 |
 | [pro100svitlo/CreditCardNfcReader](https://github.com/pro100svitlo/CreditCardNfcReader) | Java | 14 | yes | partial | no | no | low | Apache-2.0 |
 | [sasc999/javaemvreader](https://github.com/sasc999/javaemvreader) | Java | n/a | yes | yes | no | no | archive | LGPL |
@@ -99,11 +99,13 @@ Add the dependency to your app's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.github.Arm63:BankCardNFCReader:1.2.0")
+    implementation("com.github.Arm63:android-emv-nfc-card-reader:1.2.1")
 }
 ```
 
-> Latest version is shown on the JitPack badge above. Replace `1.2.0` if a newer release is published.
+> Latest version is shown on the JitPack badge above. Replace `1.2.1` if a newer release is published.
+>
+> **Renamed from BankCardNFCReader.** Versions up to 1.2.0 stay available as `com.github.Arm63:BankCardNFCReader:<version>`; from 1.2.1 use `com.github.Arm63:android-emv-nfc-card-reader:<version>`. The API is unchanged.
 
 ## Quick Start (View)
 
@@ -493,7 +495,11 @@ No. NFC card emulation between two real devices is required for wallet testing. 
 
 ## Changelog
 
-### v1.2.0 (Current)
+### v1.2.1 (Current)
+- Repository renamed to `android-emv-nfc-card-reader`; new JitPack coordinate `com.github.Arm63:android-emv-nfc-card-reader`
+- No code changes since 1.2.0; versions up to 1.2.0 remain available under `com.github.Arm63:BankCardNFCReader`
+
+### v1.2.0
 **Fixes**
 - Cards with several applications: every PPSE application is tried, highest priority (tag `87`) first; `aid` reports the application actually read
 - `KNOWN_AIDS` fallback now used when PPSE is missing or lists no applications; Mir fallback AID corrected (`A0000006581010`)
@@ -567,8 +573,8 @@ No. NFC card emulation between two real devices is required for wallet testing. 
 ### Development setup
 
 ```bash
-git clone https://github.com/Arm63/BankCardNFCReader.git
-cd BankCardNFCReader
+git clone https://github.com/Arm63/android-emv-nfc-card-reader.git
+cd android-emv-nfc-card-reader
 ./gradlew :android-bank-card-reader:assemble :android-bank-card-reader:test
 ```
 
@@ -580,9 +586,9 @@ MIT License - Copyright (c) 2025 Armen Asatryan
 
 ## Links
 
-- [JitPack](https://jitpack.io/#Arm63/BankCardNFCReader)
-- [Report Issue](https://github.com/Arm63/BankCardNFCReader/issues)
+- [JitPack](https://jitpack.io/#Arm63/android-emv-nfc-card-reader)
+- [Report Issue](https://github.com/Arm63/android-emv-nfc-card-reader/issues)
 
 ---
 
-**Keywords**: android nfc credit card reader library, read PAN from contactless card kotlin, EMV nfc android library, google wallet detection android, apple pay detection android, samsung pay nfc detection, dpan vs pan android, kotlin coroutines nfc reader, emv tag 5f20 cardholder name, emv tag 9f17 pin try counter, emv tag 5f24 expiry, emv tag 9f6e form factor indicator, emv tag 9f19 token requestor id, visa mastercard nfc kotlin, jitpack android library
+**Keywords**: android emv nfc card reader, android nfc credit card reader library, read PAN from contactless card kotlin, EMV nfc android library, google wallet detection android, apple pay detection android, samsung pay nfc detection, dpan vs pan android, kotlin coroutines nfc reader, emv tag 5f20 cardholder name, emv tag 9f17 pin try counter, emv tag 5f24 expiry, emv tag 9f6e form factor indicator, emv tag 9f19 token requestor id, visa mastercard nfc kotlin, jitpack android library
